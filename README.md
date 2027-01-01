@@ -1,11 +1,14 @@
 # 🏠 House Price Predictor
 
-A machine learning web application that estimates median
-home values in California using real housing data.
+A machine learning web application that estimates median home values in California using real housing data.
 
 ## 🌐 Live Demo
 
 [Open House Price Predictor](https://house-price-predictor.streamlit.app)
+
+## 📸 Website Preview
+
+![House Price Predictor](screenshot.PNG)
 
 ## Features
 
@@ -49,3 +52,7 @@ python -m streamlit run app.py
 
 This model estimates median home values for California areas.
 Predictions are for educational purposes.
+
+## Author
+
+Built by Abdul Mannan.
