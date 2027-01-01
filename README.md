@@ -3,6 +3,10 @@
 A machine learning web application that estimates median
 home values in California using real housing data.
 
+## 🌐 Live Demo
+
+[Open House Price Predictor](https://house-price-predictor.streamlit.app)
+
 ## Features
 
 - Interactive prediction dashboard
@@ -27,3 +31,21 @@ home values in California using real housing data.
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+4. Train the model.
+
+```bash
+python train_model.py
+```
+
+5. Run the website.
+
+```bash
+python -m streamlit run app.py
+```
+
+## Limitations
+
+This model estimates median home values for California areas.
+Predictions are for educational purposes.
