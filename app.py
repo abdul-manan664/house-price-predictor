@@ -1,11 +1,12 @@
-print("House Price Predictor")
+import streamlit as st
 
-size = float(input("Enter house size in sq ft: "))
-bedrooms = int(input("Enter number of bedrooms: "))
-bathrooms = int(input("Enter number of bathrooms: "))
+st.title("🏠 House Price Predictor")
+st.write("Estimate your house price using AI.")
 
-price_per_sqft = 120
+size = st.number_input("House size (sq ft)", min_value=100)
+bedrooms = st.number_input("Bedrooms", min_value=1)
+bathrooms = st.number_input("Bathrooms", min_value=1)
 
-estimated_price = size * price_per_sqft
-
-print("Estimated house price: $", estimated_price)
+if st.button("Predict Price"):
+    price = size * 120
+    st.success(f"Estimated Price: ${price:,.2f}")
