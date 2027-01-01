@@ -1,21 +1,36 @@
-import pandas as pd
-from sklearn.linear_model import LinearRegression
 import joblib
+from pathlib import Path
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
 
-# Read house data
-data = pd.read_csv("data/houses.csv")
+# Download real housing data
+data = fetch_california_housing(as_frame=True)
 
-# Input features
-X = data[["size", "bedrooms", "bathrooms"]]
+X = data.data
+y = data.target
 
-# House prices
-y = data["price"]
+# Convert prices to dollars
+y = y * 100000
 
-# Create and train the model
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train the model
 model = LinearRegression()
-model.fit(X, y)
+model.fit(X_train, y_train)
 
-# Save the trained model
-joblib.dump(model, "house_model.pkl")
+# Test the model
+predictions = model.predict(X_test)
+error = mean_absolute_error(y_test, predictions)
 
-print("Model trained and saved successfully!")
+print("Average prediction error: $", round(error, 2))
+
+# Save the new model
+model_path = Path(__file__).parent / "california_model.pkl"
+joblib.dump(model, model_path)
+
+print("Real data model saved successfully!")
