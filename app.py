@@ -1,3 +1,4 @@
+import json
 import streamlit as st
 import pandas as pd
 import joblib
@@ -25,7 +26,6 @@ st.title("🏠 House Price Predictor")
 st.write("Estimate the median home value in a California area.")
 
 st.divider()
-
 st.subheader("Area Information")
 
 col1, col2 = st.columns(2)
@@ -90,3 +90,22 @@ if st.button("Predict Price", type="primary"):
 
 st.divider()
 st.caption("Educational estimate based on California Housing data.")
+
+metrics_path = Path(__file__).parent / "metrics.json"
+
+if metrics_path.exists():
+    with open(metrics_path, "r") as file:
+        metrics = json.load(file)
+
+    st.divider()
+    st.subheader("📊 Model Performance")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric("Mean Absolute Error", f"${metrics['mae']:,.2f}")
+
+    with col2:
+        st.metric("R² Score", f"{metrics['r2']:.3f}")
+
+    st.caption("Performance measured on held-out test data.")
