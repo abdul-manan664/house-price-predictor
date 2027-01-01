@@ -9,43 +9,84 @@ st.set_page_config(
     layout="wide"
 )
 
-model_path = Path(__file__).parent / "house_model.pkl"
+model_path = Path(__file__).parent / "california_model.pkl"
+
+if not model_path.exists():
+    st.error("Please run python train_model.py first.")
+    st.stop()
+
 model = joblib.load(model_path)
 
-# Sidebar
 st.sidebar.title("🏠 House Predictor")
-st.sidebar.write("Enter house details to estimate its price.")
+st.sidebar.write("California Housing Price Estimator")
 st.sidebar.info("Built with Python, Streamlit and Machine Learning.")
 
-# Main page
 st.title("🏠 House Price Predictor")
-st.write("Estimate house prices using machine learning.")
+st.write("Estimate the median home value in a California area.")
 
 st.divider()
 
-st.subheader("Enter House Details")
+st.subheader("Area Information")
 
-col1, col2, col3 = st.columns(3)
+col1, col2 = st.columns(2)
 
 with col1:
-    size = st.number_input("Size (sq ft)", min_value=100, value=1500)
+    income = st.number_input(
+        "Median income (in $10,000 units)",
+        min_value=0.5, max_value=15.0, value=4.0
+    )
+
+    age = st.number_input(
+        "Median house age",
+        min_value=1, max_value=52, value=25
+    )
+
+    rooms = st.number_input(
+        "Average rooms per household",
+        min_value=1.0, max_value=20.0, value=5.0
+    )
+
+    bedrooms = st.number_input(
+        "Average bedrooms per household",
+        min_value=0.5, max_value=10.0, value=1.0
+    )
 
 with col2:
-    bedrooms = st.number_input("Bedrooms", min_value=1, value=3)
+    population = st.number_input(
+        "Area population",
+        min_value=10, value=1000
+    )
 
-with col3:
-    bathrooms = st.number_input("Bathrooms", min_value=1, value=2)
+    occupancy = st.number_input(
+        "Average people per household",
+        min_value=0.5, max_value=15.0, value=3.0
+    )
+
+    latitude = st.number_input(
+        "Latitude",
+        min_value=32.5, max_value=42.0, value=34.0
+    )
+
+    longitude = st.number_input(
+        "Longitude",
+        min_value=-124.5, max_value=-114.0, value=-118.0
+    )
 
 if st.button("Predict Price", type="primary"):
-    house = pd.DataFrame({
-        "size": [size],
-        "bedrooms": [bedrooms],
-        "bathrooms": [bathrooms]
+    features = pd.DataFrame({
+        "MedInc": [income],
+        "HouseAge": [age],
+        "AveRooms": [rooms],
+        "AveBedrms": [bedrooms],
+        "Population": [population],
+        "AveOccup": [occupancy],
+        "Latitude": [latitude],
+        "Longitude": [longitude]
     })
 
-    price = model.predict(house)[0]
+    price = model.predict(features)[0]
 
-    st.metric("Estimated House Price", f"${price:,.2f}")
+    st.metric("Estimated Median Home Value", f"${price:,.2f}")
 
 st.divider()
-st.caption("Educational project • Predictions use fictional training data.")
+st.caption("Educational estimate based on California Housing data.")
